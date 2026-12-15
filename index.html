@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Curt Kevin Cubian — Developer Log</title>
- 
+<meta name="description" content="Curt Kevin Cubian — BSIT student, future software engineer and game developer. Selected projects, technology stack and contact.">
+<meta name="theme-color" content="#0d1117">
+<title>Curt Kevin Cubian — Future Software Engineer &amp; Game Developer</title>
 <style>
- 
 :root {
   --bg: #0d1117;
   --bg-raised: #11161d;
@@ -367,161 +367,199 @@ a:focus-visible, .btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
- 
+
+/* Portfolio completion: responsive layout, accessible states and project links */
+:root { --ink-dim: #9ba8b7; --accent: #7ee787; }
+body { overflow-wrap: anywhere; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 200; padding: .75rem 1rem; background: var(--accent); color: var(--bg); }
+.skip-link:focus { top: .5rem; }
+.termbar nav a { padding: .2rem 0; }
+.termbar nav a[aria-current="location"] { color: var(--accent); }
+.termbar nav a::before { display: none; }
+.hero { padding-top: 5rem; padding-bottom: 4rem; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+.hero .desc { max-width: 640px; }
+.hero .boot-line, .hero h1, .hero .role, .hero .desc, .hero-buttons { opacity: 1; }
+.fade-in { opacity: 1; transform: none; }
+.motion-ready .fade-in { opacity: 0; transform: translateY(12px); }
+.motion-ready .fade-in.show, .motion-ready .fade-in:focus-within { opacity: 1; transform: none; }
+.avatar { width: 100%; max-width: 160px; height: auto; aspect-ratio: 1; }
+.avatar small { display: block; font-size: .75rem; }
+.stat-row { flex-wrap: wrap; gap: 1rem 2rem; }
+.stat-row strong { font-size: 1rem; }
+.project-row { grid-template-columns: 100px minmax(0,1fr); }
+.project-row.featured { border-left: 2px solid var(--accent); }
+.project-link { display: inline-block; color: var(--accent); font: .82rem var(--mono); text-underline-offset: 4px; margin-top: .85rem; }
+.project-note { font: .77rem var(--mono); color: var(--ink-dim); margin-top: .85rem; }
+.skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+.skill-group { border-top: 1px solid var(--line); padding-top: 1rem; }
+.skill-group h3 { font: 600 .85rem var(--mono); margin-bottom: .7rem; color: var(--ink); }
+.skill-group .project-tags { gap: .5rem; }
+.contact-row { flex-wrap: wrap; align-items: baseline; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+button.btn { cursor: pointer; background: transparent; }
+.contact-status { margin-top: .7rem; color: var(--accent); font-size: .8rem; min-height: 1.3em; }
+.footer-link { color: var(--accent); text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .termbar-inner { padding: .75rem 1rem; gap: .75rem; flex-wrap: wrap; }
+  .termbar nav { flex-wrap: wrap; gap: .7rem; }
+  .hero { padding: 3rem 1rem 2.5rem; }
+  .container { padding: 0 1rem 2rem; }
+  section { margin-bottom: 3rem; }
+  .section-head { margin-bottom: 1.2rem; }
+  .about-grid { gap: 1.25rem; }
+  .avatar { width: 100px; }
+  .project-row { grid-template-columns: 1fr; padding: 1rem; }
+  .skills-terminal, .contact-box { padding: 1.1rem; }
+  .skill-groups { grid-template-columns: 1fr; }
+  .contact-row .key { min-width: auto; }
+  .btn { padding: .7rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .motion-ready .fade-in { opacity: 1; transform: none; }
+  .hero h1 .cursor { animation: none; }
+}
+
 </style>
 </head>
- 
 <body>
- 
-<div class="termbar">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="termbar">
   <div class="termbar-inner">
-    <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+    <div class="dots" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="g"></span></div>
     <div class="termbar-path"><span class="user">curt@portfolio</span>:~$ ls</div>
-    <nav>
-      <a href="#about">about</a>
-      <a href="#projects">projects</a>
-      <a href="#skills">skills</a>
-      <a href="#contact">contact</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">about</a><a href="#projects">projects</a><a href="#skills">skills</a><a href="#contact">contact</a>
     </nav>
   </div>
-</div>
- 
-<section class="hero">
-  <div class="boot-line">[<span class="ok">OK</span>] loading profile :: curt_kevin.dev</div>
-  <div class="boot-line">[<span class="ok">OK</span>] status: building things, breaking things, fixing things</div>
-  <h1>Curt Kevin Cubian<span class="cursor"></span></h1>
-  <div class="role">Frontend Developer · UI Designer · Java Enthusiast</div>
-  <p class="desc">I build clean, responsive web apps and enjoy the unglamorous parts too — debugging configs, wiring up backends, and figuring out why the routing won't persist.</p>
-  <div class="hero-buttons">
-    <a href="#projects" class="btn primary">View Projects →</a>
-    <a href="Curt_Kevin_Cubian_CV.pdf" download class="btn secondary">↓ Download CV</a>
-  </div>
-</section>
- 
-<div class="container">
- 
-<section id="about">
-  <div class="section-head fade-in">
-    <span class="tag">01</span>
-    <h2>About</h2>
-  </div>
-  <div class="about-grid fade-in">
-    <div class="avatar">CK</div>
-    <div class="about-text">
-      <p>I'm a second-year IT/CS student who likes building things end to end — from a Figma mockup to a working login screen backed by a real database.</p>
-      <p>Most of my time lately is split between <span class="hl">frontend UI work</span>, <span class="hl">networking labs</span>, and side projects in Java. I'm drawn to the moment a system finally connects — whether that's two LANs talking to each other or a form that actually saves to MySQL.</p>
-      <div class="stat-row">
-        <div><strong>2nd</strong>year, IT/CS</div>
-        <div><strong>4+</strong>core languages</div>
-        <div><strong>TechnoPros</strong>hackathon team</div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="boot-line">[<span class="ok">OK</span>] loading profile :: kevkies31</div>
+    <div class="boot-line">[<span class="ok">OK</span>] status: learning, building, iterating</div>
+    <h1 id="hero-title">Curt Kevin Cubian<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="role">Future Software Engineer and Game Developer</p>
+    <p class="desc">BS Information Technology student building practical web applications and exploring game development. Interested in full-stack systems, thoughtful interfaces and agentic AI.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn primary">View projects →</a>
+      <a href="https://github.com/kevkies31" class="btn secondary">GitHub profile ↗</a>
+    </div>
+  </section>
+  <div class="container">
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-head fade-in"><span class="tag">01</span><h2 id="about-title">About</h2></div>
+      <div class="about-grid fade-in">
+        <div class="avatar" aria-label="Curt Kevin initials">CK</div>
+        <div class="about-text">
+          <p>I'm Curt Kevin, a BS Information Technology student who enjoys building things end to end — from a Figma mockup to an application backed by a real database.</p>
+          <p>My interests include <span class="hl">full-stack development</span>, <span class="hl">game development</span>, UI design, networking and AI-assisted development. I enjoy figuring out how systems connect and making them easier to use.</p>
+          <div class="stat-row">
+            <div><strong>BSIT</strong>Education</div>
+            <div><strong>Full-stack</strong>Learning focus</div>
+            <div><strong>TechnoPros</strong>Hackathon team</div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
- 
-<section id="projects">
-  <div class="section-head fade-in">
-    <span class="tag">02</span>
-    <h2>Projects</h2>
-  </div>
-  <div class="project-list fade-in">
-    <div class="project-row">
-      <div class="project-hash">#a1b2c3<span class="branch">main</span></div>
-      <div class="project-body">
-        <h3>CIRCA</h3>
-        <p>AI-powered smart home energy efficiency concept — built for HackIT, with a Figma UI/UX flow and a matching PHP/MySQL web app for login and session handling.</p>
-        <div class="project-tags"><span>Figma</span><span>PHP</span><span>MySQL</span><span>XAMPP</span></div>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-head fade-in"><span class="tag">02</span><h2 id="projects-title">Selected projects</h2></div>
+      <div class="project-list fade-in">
+        <article class="project-row featured">
+          <div class="project-hash">01<span class="branch">capstone</span></div>
+          <div class="project-body"><h3>P.A.T.R.O.N.</h3><p>Police Asset Tracking, Registration &amp; Operations Network — a capstone project focused on asset tracking, registration and operations.</p><div class="project-tags"><span>PHP</span><span>JavaScript</span><span>Firebase</span></div><div class="project-note">Capstone · repository link not published here</div></div>
+        </article>
+        <article class="project-row">
+          <div class="project-hash">02<span class="branch">web</span></div>
+          <div class="project-body"><h3>Studysys</h3><p>A PHP development project.</p><div class="project-tags"><span>PHP</span></div><a class="project-link" href="https://github.com/kevkies31/Studysys">View repository ↗</a></div>
+        </article>
+        <article class="project-row">
+          <div class="project-hash">03<span class="branch">portfolio</span></div>
+          <div class="project-body"><h3>Personal Portfolio</h3><p>A responsive developer portfolio with a terminal-inspired interface.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="https://github.com/kevkies31/Portfolio-new">View source ↗</a></div>
+        </article>
+        <article class="project-row">
+          <div class="project-hash">04<span class="branch">hackathon</span></div>
+          <div class="project-body"><h3>CIRCA</h3><p>AI-powered smart home energy efficiency concept for HackIT, with a Figma UI/UX flow and PHP/MySQL login and session handling.</p><div class="project-tags"><span>Figma</span><span>PHP</span><span>MySQL</span><span>XAMPP</span></div></div>
+        </article>
+        <article class="project-row">
+          <div class="project-hash">05<span class="branch">web</span></div>
+          <div class="project-body"><h3>BookStore</h3><p>Online bookstore with user authentication and a cart system, built to practice session management and CRUD flows.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+        </article>
+        <article class="project-row">
+          <div class="project-hash">06<span class="branch">networking</span></div>
+          <div class="project-body"><h3>Network Topology — Office Building</h3><p>Multi-department LAN design in draw.io covering star and bus topologies, floor plan integration and equipment documentation.</p><div class="project-tags"><span>draw.io</span><span>Networking</span><span>Documentation</span></div></div>
+        </article>
+        <article class="project-row">
+          <div class="project-hash">07<span class="branch">web</span></div>
+          <div class="project-body"><h3>Weather App</h3><p>Lightweight app using weather data from a public API, focused on data handling and responsive layout.</p><div class="project-tags"><span>JavaScript</span><span>API</span><span>CSS</span></div></div>
+        </article>
       </div>
-    </div>
-    <div class="project-row">
-      <div class="project-hash">#d4e5f6<span class="branch">main</span></div>
-      <div class="project-body">
-        <h3>BookStore</h3>
-        <p>Online bookstore with user authentication and a working cart system, built to practice session management and CRUD flows.</p>
-        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <a class="project-link" href="https://github.com/kevkies31?tab=repositories">Explore GitHub repositories →</a>
+    </section>
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="section-head fade-in"><span class="tag">03</span><h2 id="skills-title">Technology stack</h2></div>
+      <div class="skills-terminal fade-in">
+        <div class="prompt">cat skills.json</div>
+        <div class="skill-groups">
+          <div class="skill-group"><h3>Frontend</h3><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Figma</span></div></div>
+          <div class="skill-group"><h3>Programming &amp; backend</h3><div class="project-tags"><span>PHP</span><span>Python</span><span>Java</span></div></div>
+          <div class="skill-group"><h3>Data &amp; infrastructure</h3><div class="project-tags"><span>Firebase</span><span>MySQL</span><span>Networking</span><span>XAMPP</span></div></div>
+          <div class="skill-group"><h3>Development tools</h3><div class="project-tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Vercel</span><span>draw.io</span></div></div>
+        </div>
       </div>
-    </div>
-    <div class="project-row">
-      <div class="project-hash">#7g8h9i</div>
-      <div class="project-body">
-        <h3>Network Topology — Office Building</h3>
-        <p>Multi-department LAN design in draw.io covering star and bus topologies, floor plan integration, and full equipment documentation.</p>
-        <div class="project-tags"><span>draw.io</span><span>Networking</span><span>Documentation</span></div>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="section-head fade-in"><span class="tag">04</span><h2 id="contact-title">Contact</h2></div>
+      <div class="contact-box fade-in">
+        <p class="comment">// open to collaborations, internships and hackathon teams</p>
+        <div class="contact-row"><span class="key">email:</span><a id="email-link" href="mailto:sungjinwoo095@gmail.com">sungjinwoo095@gmail.com</a></div>
+        <div class="contact-row"><span class="key">github:</span><a href="https://github.com/kevkies31">github.com/kevkies31</a></div>
+        <div class="contact-actions"><a href="mailto:sungjinwoo095@gmail.com" class="btn primary">Send email →</a><button type="button" id="copy-email" class="btn secondary" hidden>Copy email</button></div>
+        <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
       </div>
-    </div>
-    <div class="project-row">
-      <div class="project-hash">#j1k2l3</div>
-      <div class="project-body">
-        <h3>Weather App</h3>
-        <p>Lightweight app pulling real-time weather data from a public API, focused on clean data handling and responsive layout.</p>
-        <div class="project-tags"><span>JavaScript</span><span>API</span><span>CSS</span></div>
-      </div>
-    </div>
+    </section>
   </div>
-</section>
- 
-<section id="skills">
-  <div class="section-head fade-in">
-    <span class="tag">03</span>
-    <h2>Skills</h2>
-  </div>
-  <div class="skills-terminal fade-in">
-    <div class="prompt">cat skills.json</div>
-    <div class="skill-bars">
-      <div class="skill-bar-row"><span class="label">HTML / CSS</span><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="92"></div></div><span class="pct">92%</span></div>
-      <div class="skill-bar-row"><span class="label">JavaScript</span><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="80"></div></div><span class="pct">80%</span></div>
-      <div class="skill-bar-row"><span class="label">Java</span><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="65"></div></div><span class="pct">65%</span></div>
-      <div class="skill-bar-row"><span class="label">PHP / MySQL</span><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="70"></div></div><span class="pct">70%</span></div>
-      <div class="skill-bar-row"><span class="label">Figma</span><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="78"></div></div><span class="pct">78%</span></div>
-      <div class="skill-bar-row"><span class="label">Networking</span><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="68"></div></div><span class="pct">68%</span></div>
-    </div>
-  </div>
-</section>
- 
-<section id="contact">
-  <div class="section-head fade-in">
-    <span class="tag">04</span>
-    <h2>Contact</h2>
-  </div>
-  <div class="contact-box fade-in">
-    <div class="comment">// reach out — open to collabs, internships, and hackathon teams</div>
-    <div class="contact-row"><span class="key">email:</span><a href="mailto:sungjinwoo095@gmail.com">sungjinwoo095@gmail.com</a></div>
-    <div class="contact-row"><span class="key">github:</span><a href="https://github.com/kevkies31" target="_blank" rel="noopener">github.com/kevkies31</a></div>
-  </div>
-</section>
- 
-</div>
- 
-<footer>
-  &copy; 2026 Curt Kevin — built with HTML, CSS &amp; a lot of console.log()
-</footer>
- 
+</main>
+<footer>&copy; 2026 Curt Kevin Cubian · <a class="footer-link" href="#main">Back to top ↑</a> · <a class="footer-link" href="https://github.com/kevkies31/Portfolio-new">Source code</a></footer>
 <script>
-const faders = document.querySelectorAll('.fade-in');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('show');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-faders.forEach(el => observer.observe(el));
- 
-// Animate skill bars when visible
-const skillsSection = document.querySelector('.skills-terminal');
-const skillObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-        bar.style.width = bar.dataset.pct + '%';
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    const faders = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
       });
-      skillObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.3 });
-if (skillsSection) skillObserver.observe(skillsSection);
+    }, { threshold: 0, rootMargin: '0px 0px -12px 0px' });
+    document.documentElement.classList.add('motion-ready');
+    faders.forEach(el => observer.observe(el));
+  }
+  const links = Array.from(document.querySelectorAll('.termbar nav a'));
+  function markCurrent() {
+    links.forEach(link => {
+      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange', markCurrent);
+  markCurrent();
+  const copy = document.getElementById('copy-email');
+  const status = document.getElementById('contact-status');
+  if (navigator.clipboard && window.isSecureContext) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('email-link').textContent);
+        status.textContent = 'Email copied.';
+      } catch (error) {
+        status.textContent = 'Unable to copy automatically. Please select the email address above.';
+      }
+    });
+  }
+})();
 </script>
- 
 </body>
 </html>
